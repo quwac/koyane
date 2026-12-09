@@ -75,10 +75,9 @@ if (target === "wasm") {
     "supabase",
     "supabase/functions/hello/kotlin/bridge.mjs",
     `
-import { importObject, setWasmExports } from "./${fetchModule}.import-object.mjs";
+import { importObject } from "./${fetchModule}.import-object.mjs";
 const bytes = await Deno.readFile(new URL("./${fetchModule}.wasm", import.meta.url));
 const { instance } = await WebAssembly.instantiate(bytes, importObject);
-setWasmExports({ memory: importObject.intrinsics.memory });
 instance.exports._start();
 export const handleFetchRequest = instance.exports.handleFetchRequest;
 `,
