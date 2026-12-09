@@ -47,9 +47,8 @@ await writeFile(
   path.join(target, "bridge.mjs"),
   `
 import wasm from "./${base}.wasm";
-import { importObject, setWasmExports } from "./${base}.import-object.mjs";
+import { importObject } from "./${base}.import-object.mjs";
 const instance = new WebAssembly.Instance(wasm, importObject);
-setWasmExports({ memory: importObject.intrinsics.memory });
 const { fetch, _start } = instance.exports;
 _start();
 export { fetch };
