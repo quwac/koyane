@@ -51,7 +51,7 @@ class BearerAuthenticationTest {
         )) {
             val response = app.bearerFetch(mapOf("Authorization" to value))
             assertEquals(400, response.status, value)
-            assertEquals("Bearer realm=\"koyane\", error=\"invalid_request\"", response.headers["WWW-Authenticate"])
+            assertEquals("""Bearer realm="koyane", error="invalid_request"""", response.headers["WWW-Authenticate"])
             assertEquals("", response.body)
         }
     }
@@ -78,7 +78,7 @@ class BearerAuthenticationTest {
         }
         val response = app.bearerFetch(mapOf("Authorization" to "Bearer rejected"))
         assertEquals(401, response.status)
-        assertEquals("Bearer realm=\"koyane\", error=\"invalid_token\"", response.headers["WWW-Authenticate"])
+        assertEquals("""Bearer realm="koyane", error="invalid_token"""", response.headers["WWW-Authenticate"])
     }
 
     @Test
@@ -104,14 +104,14 @@ class BearerAuthenticationTest {
         val app = koyane {
             install(users) {
                 configuration = this
-                realm = "example \"quoted\" \\ realm"
+                realm = """example "quoted" \ realm"""
                 verify { "first" }
             }
             install(Http) { get("/", authenticated(users) { text(principal(users)) }) }
         }
         configuration.realm = "changed"
         configuration.verify { error("must use installed verifier") }
-        val challenge = "Bearer realm=\"example \\\"quoted\\\" \\\\ realm\""
+        val challenge = """Bearer realm="example \"quoted\" \\ realm""""
         assertEquals(challenge, app.bearerFetch().headers["WWW-Authenticate"])
         assertEquals("first", app.bearerFetch(mapOf("Authorization" to "Bearer demo")).body)
     }

@@ -33,7 +33,7 @@ class BearerAuthentication<P : Any> : Plugin<BearerConfiguration<P>, BearerAuthe
 /** An immutable verifier configuration with a private, application-owned principal key. */
 class BearerAuthenticator<P : Any> internal constructor(realm: String, private val verify: suspend (String) -> P?) {
     private val principalKey = AttributeKey<P>("Bearer principal")
-    private val challenge = "Bearer realm=\"${realm.replace("\\", "\\\\").replace("\"", "\\\"")}\""
+    private val challenge = """Bearer realm="${realm.replace("\\", "\\\\").replace("\"", "\\\"")}""""
 
     internal fun principalOrNull(call: HttpCall): P? = call.attributes.getOrNull(principalKey)
 

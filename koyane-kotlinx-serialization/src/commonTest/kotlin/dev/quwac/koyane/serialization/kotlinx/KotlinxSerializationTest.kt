@@ -41,10 +41,10 @@ class KotlinxSerializationTest {
             },
         )
         val note = Note("hello", 2)
-        assertEquals(note, default.decode("{\"count\":2,\"text\":\"hello\"}"))
-        assertEquals("{\"text\":\"hello\",\"count\":2}", default.encode(note))
-        assertNull(default.decode("{\"text\":\"hello\",\"count\":2,\"extra\":true}"))
-        assertEquals(note, configured.decode("{\"text\":\"hello\",\"count\":2,\"extra\":true,}"))
+        assertEquals(note, default.decode("""{"count":2,"text":"hello"}"""))
+        assertEquals("""{"text":"hello","count":2}""", default.encode(note))
+        assertNull(default.decode("""{"text":"hello","count":2,"extra":true}"""))
+        assertEquals(note, configured.decode("""{"text":"hello","count":2,"extra":true,}"""))
         assertTrue(configured.encode(note).contains('\n'))
     }
 
@@ -64,12 +64,12 @@ class KotlinxSerializationTest {
                     "POST",
                     "/",
                     mapOf("Content-Type" to "application/json; charset=utf-8", "Accept" to "application/json"),
-                    "{\"text\":\"hello\",\"count\":2}",
+                    """{"text":"hello","count":2}""",
                 ),
             )
         }
         assertEquals(201, response.status)
-        assertEquals("{\"text\":\"hello\",\"count\":2}", response.body)
+        assertEquals("""{"text":"hello","count":2}""", response.body)
         assertEquals("application/json; charset=utf-8", response.headers["Content-Type"])
     }
 
@@ -81,7 +81,7 @@ class KotlinxSerializationTest {
                 post("/") { respond(receive(NoteSerializer), NoteSerializer) }
             }
         }
-        for (body in listOf("", "{broken}", "{}", "{\"text\":\"hello\",\"count\":[]}")) {
+        for (body in listOf("", "{broken}", "{}", """{"text":"hello","count":[]}""")) {
             assertEquals(
                 400,
                 immediate {
@@ -108,12 +108,12 @@ class KotlinxSerializationTest {
                     "POST",
                     "/",
                     mapOf("Content-Type" to "application/json", "Accept" to "*/*"),
-                    "{\"text\":\"hello\",\"count\":2,\"extra\":true}",
+                    """{"text":"hello","count":2,"extra":true}""",
                 ),
             )
         }
         assertEquals(200, response.status)
-        assertEquals("{\"text\":\"hello\",\"count\":2}", response.body)
+        assertEquals("""{"text":"hello","count":2}""", response.body)
     }
 
     @Test
