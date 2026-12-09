@@ -198,7 +198,7 @@ class ErrorHandlingTest {
         }
         assertEquals(HttpStatus.NOT_FOUND.code, json.status)
         assertEquals("application/json; charset=utf-8", json.headers["Content-Type"])
-        assertEquals("{\"error\":\"missing\"}", json.body)
+        assertEquals("""{"error":"missing"}""", json.body)
         assertEquals(
             HttpStatus.NOT_ACCEPTABLE.code,
             immediate {
@@ -268,7 +268,7 @@ private object IntegerCodec : ContentCodec<Int> {
 }
 private object ErrorCodec : ContentCodec<ErrorBody> {
     override fun decode(body: String): ErrorBody? = null
-    override fun encode(value: ErrorBody): String = "{\"error\":\"${value.error}\"}"
+    override fun encode(value: ErrorBody): String = """{"error":"${value.error}"}"""
 }
 private val jsonType = ContentType("application", "json", mapOf("charset" to "utf-8"))
 

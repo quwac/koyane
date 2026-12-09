@@ -115,7 +115,7 @@ class PluginTestingTest {
 
         assertEquals(401, client.get("/private").status)
         assertEquals(
-            "Bearer realm=\"koyane\", error=\"invalid_token\"",
+            """Bearer realm="koyane", error="invalid_token"""",
             client.get("/private", headers = mapOf("Authorization" to "Bearer rejected"))
                 .header("WWW-Authenticate"),
         )
