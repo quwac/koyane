@@ -3,6 +3,7 @@ import { spawn, spawnSync, execFileSync } from "node:child_process";
 import { once } from "node:events";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
+import { edgeRuntimeImage } from "./edge-runtime.mjs";
 
 const target = process.argv[2];
 const host = process.argv[3];
@@ -104,8 +105,6 @@ try {
         await closed;
       };
     } else {
-      const image =
-        "public.ecr.aws/supabase/edge-runtime:v1.81.0@sha256:983aae7961cf5bded37453013831f4764cd00c91c3cde2eb330b8287fa6f7cc3";
       const name = `koyane-functions-${target}-${process.pid}`;
       execFileSync(
         "docker",
@@ -123,7 +122,7 @@ try {
           `KOYANE_SERVICE_PATH=/home/deno/example/build/supabase-${target}/supabase/functions/hello`,
           "--mount",
           `type=bind,source=${root}/scripts/functions-edge-main.ts,target=/home/deno/main/index.ts,readonly`,
-          image,
+          edgeRuntimeImage,
           "start",
           "--main-service",
           "/home/deno/main",

@@ -76,7 +76,10 @@ Function examples contain their own packaging and deployment instructions:
 [Vercel and Supabase](examples/hello-fetch-functions/README.md),
 [Cloud Run functions](examples/hello-cloud-run-functions/README.md), and
 [Lambda Event Functions](examples/hello-lambda/README.md).
-Supabase tests start a pinned Edge Runtime container, exercise user workers, and remove the container on completion.
+Supabase tests build `scripts/edge-runtime.Dockerfile` from a pinned Edge Runtime image
+with Debian security updates, exercise user workers, and remove the container on completion.
+The local image tag includes a hash of the checkout path so worktrees do not overwrite each other's images.
+To prepare the image separately, run `mise run build:functions:edge-runtime`.
 These tests do not deploy to cloud services.
 
 Use `hk fix --all` for supported formatting fixes.
