@@ -105,7 +105,7 @@ try {
       };
     } else {
       const image =
-        "public.ecr.aws/supabase/edge-runtime:v1.79.5@sha256:2b418245cc8298f109df3c905cfe9508f0ecc71a2e3a2aabcc495d893839d502";
+        "public.ecr.aws/supabase/edge-runtime:v1.81.0@sha256:983aae7961cf5bded37453013831f4764cd00c91c3cde2eb330b8287fa6f7cc3";
       const name = `koyane-functions-${target}-${process.pid}`;
       execFileSync(
         "docker",
