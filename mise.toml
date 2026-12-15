@@ -230,9 +230,14 @@ description = "Test JS/Wasm HTTP functions in Supabase Edge Runtime user workers
 run = [
     { task = "build:functions:js" },
     { task = "build:functions:wasm" },
+    { task = "build:functions:edge-runtime" },
     "node scripts/test-functions.mjs js supabase",
     "node scripts/test-functions.mjs wasm supabase",
 ]
+
+[tasks."build:functions:edge-runtime"]
+description = "Build the isolated Supabase test image with Debian security updates"
+run = "bun scripts/edge-runtime.mjs"
 
 [tasks."test:workers:request"]
 description = "Test common request-owned Workers on JS and Wasm, including deployment dry runs"
