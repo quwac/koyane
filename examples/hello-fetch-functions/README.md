@@ -13,7 +13,8 @@ mise run test:functions:edge
 
 The Node checks invoke Vercel's standard Fetch entry contract locally.
 The Edge checks require Docker and run a Supabase Edge Runtime user worker on a loopback port,
-with the image version and digest pinned in `scripts/test-functions.mjs`.
+with the base image version and digest pinned in `scripts/edge-runtime.Dockerfile`.
+The test image applies Debian security updates before starting the user worker.
 Tests cover routing, raw UTF-8 and JSON bodies, cookies, errors, and concurrent suspend handlers.
 These checks do not establish successful cloud deployment.
 
