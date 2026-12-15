@@ -5,7 +5,7 @@ plugins {
     kotlin("multiplatform") version "2.5.0" apply false
     kotlin("plugin.serialization") version "2.5.0" apply false
     id("com.vanniktech.maven.publish") version "0.37.0" apply false
-    id("dev.detekt") version "2.0.0-alpha.7"
+    id("dev.detekt") version "2.0.0-alpha.8"
 }
 
 val publishedProjects = setOf(
