@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "@google-cloud/functions-framework": "5.0.5",
-    "knip": "6.55.0",
+    "knip": "6.56.2",
     "oxfmt": "0.83.0",
     "oxlint": "1.97.0"
   },
