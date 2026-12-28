@@ -79,6 +79,18 @@ subprojects {
 
 dependencies {
     detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.8")
+    constraints {
+        detektPlugins("com.google.code.findbugs:jsr305:3.0.2") {
+            because("Guava no longer raises Kotlin's jsr305 dependency from 1.3.9")
+        }
+        detektPlugins("com.google.guava:guava:33.8.0-jre")
+    }
+}
+
+configurations.detektPlugins {
+    resolutionStrategy.dependencySubstitution {
+        substitute(module("org.lz4:lz4-java")).using(module("at.yawk.lz4:lz4-java:1.16.0"))
+    }
 }
 
 detekt {
