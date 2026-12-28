@@ -14,7 +14,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":koyane-http"))
-            api("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
+            api("org.jetbrains.kotlinx:kotlinx-datetime:0.9.1")
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
